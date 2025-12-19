@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Regalo Para Ti</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Dancing+Script:wght@600&family=Great+Vibes&display=swap');
+
+        :root {
+            --bg-color: #fce4ec;
+            --envelope-color: #ffffff;
+            --flap-color: #f8bbd0;
+            --scratch-color: #cfd8dc;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            font-family: 'Patrick Hand', cursive;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Fondo de estrellas animadas */
+        .stars,
+        .stars2,
+        .stars3 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* Capa 1 de estrellas - rápidas */
+        .stars {
+            width: 1px;
+            height: 1px;
+            background: transparent;
+            box-shadow:
+                1780px 200px #fff, 450px 800px #fff, 1650px 1500px #fff,
+                780px 400px #fff, 1450px 600px #fff, 200px 1200px #fff,
+                950px 300px #fff, 1250px 1000px #fff, 300px 500px #fff,
+                1680px 900px #fff, 580px 1300px #fff, 1380px 200px #fff,
+                200px 600px #fff, 1580px 1100px #fff, 880px 100px #fff,
+                1080px 1400px #fff, 1480px 500px #fff, 680px 900px #fff,
+                380px 1500px #fff, 1880px 700px #fff, 1180px 400px #fff,
+                280px 1000px #fff, 980px 1200px #fff, 1780px 600px #fff,
+                80px 800px #fff, 1280px 300px #fff, 480px 1100px #fff,
+                1580px 1400px #fff, 780px 700px #fff, 1380px 1000px #fff;
+            animation: animStar 50s linear infinite;
+        }
+
+        .stars:after {
+            content: " ";
+            position: absolute;
+            top: 2000px;
+            width: 1px;
+            height: 1px;
+            background: transparent;
+            box-shadow:
+                1780px 200px #fff, 450px 800px #fff, 1650px 1500px #fff,
+                780px 400px #fff, 1450px 600px #fff, 200px 1200px #fff,
+                950px 300px #fff, 1250px 1000px #fff, 300px 500px #fff,
+                1680px 900px #fff, 580px 1300px #fff, 1380px 200px #fff,
+                200px 600px #fff, 1580px 1100px #fff, 880px 100px #fff,
+                1080px 1400px #fff, 1480px 500px #fff, 680px 900px #fff,
+                380px 1500px #fff, 1880px 700px #fff, 1180px 400px #fff,
+                280px 1000px #fff, 980px 1200px #fff, 1780px 600px #fff,
+                80px 800px #fff, 1280px 300px #fff, 480px 1100px #fff,
+                1580px 1400px #fff, 780px 700px #fff, 1380px 1000px #fff;
+        }
+
+        /* Capa 2 de estrellas - medianas */
+        .stars2 {
+            width: 2px;
+            height: 2px;
+            background: transparent;
+            box-shadow:
+                779px 1331px #fff, 324px 42px #fff, 303px 586px #fff,
+                1312px 276px #fff, 451px 625px #fff, 521px 1931px #fff,
+                1087px 1871px #fff, 36px 1546px #fff, 132px 934px #fff,
+                1698px 901px #fff, 1418px 664px #fff, 1448px 1157px #fff,
+                1084px 232px #fff, 347px 1776px #fff, 1722px 243px #fff,
+                1629px 835px #fff, 3px 1940px #fff, 1446px 1295px #fff,
+                1535px 1820px #fff, 263px 1606px #fff;
+            animation: animStar 100s linear infinite;
+        }
+
+        .stars2:after {
+            content: " ";
+            position: absolute;
+            top: 2000px;
+            width: 2px;
+            height: 2px;
+            background: transparent;
+            box-shadow:
+                779px 1331px #fff, 324px 42px #fff, 303px 586px #fff,
+                1312px 276px #fff, 451px 625px #fff, 521px 1931px #fff,
+                1087px 1871px #fff, 36px 1546px #fff, 132px 934px #fff,
+                1698px 901px #fff, 1418px 664px #fff, 1448px 1157px #fff,
+                1084px 232px #fff, 347px 1776px #fff, 1722px 243px #fff,
+                1629px 835px #fff, 3px 1940px #fff, 1446px 1295px #fff,
+                1535px 1820px #fff, 263px 1606px #fff;
+        }
+
+        /* Capa 3 de estrellas - lentas */
+        .stars3 {
+            width: 3px;
+            height: 3px;
+            background: transparent;
+            box-shadow:
+                1351px 1651px #fff, 1123px 1156px #fff, 1696px 1281px #fff,
+                617px 198px #fff, 1501px 1113px #fff, 980px 1393px #fff,
+                1702px 519px #fff, 354px 1706px #fff, 98px 1162px #fff,
+                1232px 717px #fff;
+            animation: animStar 150s linear infinite;
+        }
+
+        .stars3:after {
+            content: " ";
+            position: absolute;
+            top: 2000px;
+            width: 3px;
+            height: 3px;
+            background: transparent;
+            box-shadow:
+                1351px 1651px #fff, 1123px 1156px #fff, 1696px 1281px #fff,
+                617px 198px #fff, 1501px 1113px #fff, 980px 1393px #fff,
+                1702px 519px #fff, 354px 1706px #fff, 98px 1162px #fff,
+                1232px 717px #fff;
+        }
+
+        @keyframes animStar {
+            from {
+                transform: translateY(0px);
+            }
+
+            to {
+                transform: translateY(-2000px);
+            }
+        }
+
+        /* --- Contenedor Principal --- */
+        .scene-container {
+            position: relative;
+            cursor: pointer;
+        }
+
+        @keyframes blink {
+
+            0%,
+            96%,
+            100% {
+                transform: scaleY(1);
+            }
+
+            98% {
+                transform: scaleY(0.1);
+            }
+        }
+
+        /* --- El Sobre --- */
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin-top: 50px;
+            transition: transform 0.3s;
+        }
+
+        .envelope {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--envelope-color);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        /* Solapa Frontal (triángulo) */
+        .envelope::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 150px 100px 150px;
+            border-color: transparent transparent #eceff1 transparent;
+            z-index: 3;
+        }
+
+        /* Solapa Superior (la que se abre) */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 110px 150px 0 150px;
+            border-color: rgba(0, 0, 0, 0.05) transparent transparent transparent;
+            z-index: 5;
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out, z-index 0.6s;
+        }
+
+        .flap::before {
+            content: '';
+            position: absolute;
+            top: -112px;
+            /* Ajuste visual */
+            left: -150px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 110px 150px 0 150px;
+            border-color: var(--envelope-color) transparent transparent transparent;
+        }
+
+        /* --- La Carta Interior (Raspadita) --- */
+        .card {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            width: 270px;
+            height: 170px;
+            z-index: 1;
+            transition: transform 0.6s ease-in-out 0.4s;
+            background: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(200, 200, 200, 0.3);
+        }
+
+        /* Contenedor del mensaje oculto */
+        .card-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 0;
+        }
+
+        .hidden-message {
+            font-size: 1.15rem;
+            color: #333;
+            font-weight: normal;
+            position: absolute;
+            z-index: 1;
+            user-select: none;
+            text-align: center;
+            width: 90%;
+            left: 5%;
+            font-family: 'Patrick Hand', cursive;
+            line-height: 1.6;
+        }
+
+        .quote-text {
+            margin-bottom: 8px;
+        }
+
+        .author {
+            font-size: 0.95rem;
+            font-style: italic;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            border-radius: 6px;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="gray"/></svg>'), auto;
+        }
+
+        .labels {
+            position: relative;
+            margin-top: 15px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            z-index: 4;
+            transition: opacity 0.3s;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3) 0%, rgba(118, 75, 162, 0.3) 100%);
+            padding: 8px 20px;
+            border: 2px solid rgba(135, 206, 235, 0.6);
+            border-radius: 12px;
+            font-size: 1.4rem;
+            font-family: 'Dancing Script', cursive;
+            box-shadow: 0 4px 15px rgba(135, 206, 235, 0.3);
+            color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Estrellas decorativas */
+        .stars-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .star {
+            position: absolute;
+            color: #333;
+            font-size: 12px;
+            animation: twinkle 3s infinite;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .star.big {
+            font-size: 16px;
+        }
+
+        /* Distribución de estrellas alrededor del sobre */
+        .star:nth-child(1) {
+            top: 5%;
+            left: 8%;
+            animation-delay: 0s;
+        }
+
+        .star:nth-child(2) {
+            top: 12%;
+            left: 25%;
+            animation-delay: 0.3s;
+        }
+
+        .star:nth-child(3) {
+            top: 8%;
+            right: 15%;
+            animation-delay: 0.6s;
+        }
+
+        .star:nth-child(4) {
+            top: 15%;
+            right: 5%;
+            animation-delay: 0.9s;
+        }
+
+        .star:nth-child(5) {
+            top: 40%;
+            left: 3%;
+            animation-delay: 1.2s;
+        }
+
+        .star:nth-child(6) {
+            top: 45%;
+            right: 2%;
+            animation-delay: 1.5s;
+        }
+
+        .star:nth-child(7) {
+            top: 65%;
+            left: 12%;
+            animation-delay: 1.8s;
+        }
+
+        .star:nth-child(8) {
+            top: 70%;
+            right: 18%;
+            animation-delay: 2.1s;
+        }
+
+        .star:nth-child(9) {
+            bottom: 15%;
+            left: 20%;
+            animation-delay: 0.4s;
+        }
+
+        .star:nth-child(10) {
+            bottom: 18%;
+            right: 25%;
+            animation-delay: 0.8s;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 0.9;
+            }
+        }
+
+        /* --- Estado Abierto --- */
+        .scene-container.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .scene-container.open .card {
+            transform: translateY(-180px);
+            z-index: 4;
+        }
+
+        .scene-container.open .labels {
+            opacity: 0;
+        }
+
+        /* Instrucción pequeña */
+        .hint {
+            position: relative;
+            margin-top: 10px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .scene-container.open .hint {
+            opacity: 1;
+            transition-delay: 1s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+
+    <div class="scene-container" id="scene">
+
+        <div class="envelope-wrapper">
+            <div class="flap"></div>
+            <div class="envelope"></div>
+
+            <div class="stars-container">
+                <div class="star">✦</div>
+                <div class="star big">✦</div>
+                <div class="star">✦</div>
+                <div class="star">✦</div>
+                <div class="star big">✦</div>
+                <div class="star">✦</div>
+                <div class="star">✦</div>
+                <div class="star big">✦</div>
+                <div class="star">✦</div>
+                <div class="star">✦</div>
+            </div>
+
+            <div class="card">
+                <div class="card-content">
+                    <div class="hidden-message">
+                        <div class="quote-text">
+                            Perdóname por ser un desastre.<br>
+                            A veces se me cae la vida de las manos<br>
+                            y acabo rompiendo justo lo que más<br>
+                            quería cuidar.
+                        </div>
+                        <div class="author">— Julio Cortázar</div>
+                    </div>
+                    <canvas id="scratchCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="labels">
+            <div class="tag">Para ti Querida Marjorie</div>
+        </div>
+
+        <div class="hint">Raspa el recuadro gris con tu dedo o mouse</div>
+    </div>
+
+    <script>
+        const scene = document.getElementById('scene');
+        const canvas = document.getElementById('scratchCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let isOpened = false;
+
+        // Configuración inicial del Canvas (Raspadita)
+        function initCanvas() {
+            // El tamaño del canvas debe coincidir con el tamaño visual de la carta
+            const cardWidth = 270;
+            const cardHeight = 170;
+
+            canvas.width = cardWidth;
+            canvas.height = cardHeight;
+
+            // Rellenar con color gris (efecto pintura plateada)
+            ctx.fillStyle = '#cfd8dc'; // Color gris suave
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Texto "Ráspame" encima del gris
+            ctx.font = '24px "Patrick Hand", cursive';
+            ctx.fillStyle = '#607d8b';
+            ctx.textAlign = "center";
+            ctx.fillText("Raspa aquí...", canvas.width / 2, canvas.height / 2);
+
+            // Configurar el modo de composición para "borrar"
+            ctx.globalCompositeOperation = 'destination-out';
+        }
+
+        // Lógica de raspado
+        function scratch(x, y) {
+            ctx.beginPath();
+            ctx.arc(x, y, 20, 0, Math.PI * 2); // Radio del "dedo" o "moneda"
+            ctx.fill();
+        }
+
+        function getMousePos(canvas, evt) {
+            var rect = canvas.getBoundingClientRect();
+            return {
+                x: (evt.clientX || evt.touches[0].clientX) - rect.left,
+                y: (evt.clientY || evt.touches[0].clientY) - rect.top
+            };
+        }
+
+        // Eventos del Mouse
+        canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(getMousePos(canvas, e).x, getMousePos(canvas, e).y); });
+        canvas.addEventListener('mousemove', (e) => { if (isDrawing) scratch(getMousePos(canvas, e).x, getMousePos(canvas, e).y); });
+        canvas.addEventListener('mouseup', () => isDrawing = false);
+
+        // Eventos Táctiles (Celular)
+        canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(getMousePos(canvas, e).x, getMousePos(canvas, e).y); e.preventDefault(); });
+        canvas.addEventListener('touchmove', (e) => { if (isDrawing) scratch(getMousePos(canvas, e).x, getMousePos(canvas, e).y); e.preventDefault(); });
+        canvas.addEventListener('touchend', () => isDrawing = false);
+
+        // Abrir la carta al hacer click
+        scene.addEventListener('click', (e) => {
+            if (!isOpened) {
+                scene.classList.add('open');
+                isOpened = true;
+            }
+        });
+
+        // Inicializar
+        initCanvas();
+
+    </script>
+</body>
+
+</html>
